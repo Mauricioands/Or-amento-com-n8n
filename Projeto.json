@@ -1,0 +1,1201 @@
+{
+  "name": "Orçamento",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Solicitação de Orçamento",
+        "formDescription": "Olá, vamos começar o seu orçamento!",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Nome Completo",
+              "placeholder": "Nome Completo",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Empresa",
+              "placeholder": "Empresa"
+            },
+            {
+              "fieldLabel": "E-mail",
+              "fieldType": "email",
+              "placeholder": "e-mail",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Telefone / WhatsApp",
+              "fieldType": "number",
+              "placeholder": "(55) 000000000",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Tipo de Serviço",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Equipamentos de informática (notebooks, PCs, impressoras)"
+                  },
+                  {
+                    "option": "Licenças de software"
+                  },
+                  {
+                    "option": "Serviços de automação (RPA, Power Automate, n8n, etc.)"
+                  },
+                  {
+                    "option": "Suporte técnico / implantação"
+                  },
+                  {
+                    "option": "Infraestrutura de rede / servidores"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Prazo desejado:",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Urgente (entrega em até 24h)"
+                  },
+                  {
+                    "option": "Curto prazo (1 a 3 dias úteis)"
+                  },
+                  {
+                    "option": "Médio prazo (4 a 7 dias úteis)"
+                  },
+                  {
+                    "option": "Longo prazo (mais de 7 dias)"
+                  },
+                  {
+                    "option": "A combinar"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Você prefere retorno por qual meio de comunicação?",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "E-mail"
+                  },
+                  {
+                    "option": "WhatsApp"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        -496,
+        320
+      ],
+      "id": "ee2a7dae-3ab7-4e68-afce-b643f368547f",
+      "name": "Orçamento",
+      "webhookId": "2bd10393-ef81-4bc5-b43e-932944f43b4e"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "139j7MroncIHmHWy3iRbKPyITWjGSu0InwpMdcQ0p1bI",
+          "mode": "list",
+          "cachedResultName": "Orçamento",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/139j7MroncIHmHWy3iRbKPyITWjGSu0InwpMdcQ0p1bI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/139j7MroncIHmHWy3iRbKPyITWjGSu0InwpMdcQ0p1bI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Nome": "={{ $json['Nome Completo'] }}",
+            "Empresa": "={{ $json.Empresa }}",
+            "E-mail": "={{ $json['E-mail'] }}",
+            "Telefone / WhatsApp": "={{ $json['Telefone / WhatsApp'] }}",
+            "Tipo de Serviço": "={{ $json['Tipo de Serviço'] }}",
+            "Prazo desejado": "={{ $json['Prazo desejado:'] }}",
+            "Preferencia de Retorno": "={{ $json['Você prefere retorno por qual meio de comunicação?'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Nome",
+              "displayName": "Nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Empresa",
+              "displayName": "Empresa",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "E-mail",
+              "displayName": "E-mail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Telefone / WhatsApp",
+              "displayName": "Telefone / WhatsApp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tipo de Serviço",
+              "displayName": "Tipo de Serviço",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Prazo desejado",
+              "displayName": "Prazo desejado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Preferencia de Retorno",
+              "displayName": "Preferencia de Retorno",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Link - Reunião",
+              "displayName": "Link - Reunião",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -288,
+        320
+      ],
+      "id": "4a58f0d7-d995-46dd-91da-d3f153d1862c",
+      "name": "Registra Planilha",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "NDxYLUFAZbSh8bUs",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json['Prazo desejado'] }}",
+                    "rightValue": "Urgente (entrega em até 24h)",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "3e34a800-b2be-4d53-bde2-e9472c6809d4"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Urgente"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c4658556-582d-43df-af7d-7be6adc79525",
+                    "leftValue": "={{ $json['Prazo desejado'] }}",
+                    "rightValue": "Curto prazo (1 a 3 dias úteis)",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Curto Prazo"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "52b12b96-c2c7-4ce3-a6f9-ed59a790229c",
+                    "leftValue": "={{ $json['Prazo desejado'] }}",
+                    "rightValue": "Médio prazo (4 a 7 dias úteis)",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Médio Prazo"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "bd4740da-e1b9-4245-bece-ce30d772a43c",
+                    "leftValue": "={{ $json['Prazo desejado'] }}",
+                    "rightValue": "Longo prazo (mais de 7 dias)",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Longo Prazo"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -96,
+        544
+      ],
+      "id": "298c6394-58e3-4e1e-8ca6-a77901c6d658",
+      "name": "Prazo"
+    },
+    {
+      "parameters": {
+        "sendTo": "=mauricioc.ands@gmail.com",
+        "subject": "=Novo orçamento!",
+        "emailType": "text",
+        "message": "=Olá, você recebeu um novo orçamento! \nInformações:   \nNome do Cliente: {{ $('Orçamento').item.json['Nome Completo'] }} \nEmpresa: {{ $('Orçamento').item.json.Empresa }} \nTelefone:{{ $('Orçamento').item.json['Telefone / WhatsApp'] }} \nE-mail: {{ $('Orçamento').item.json['E-mail'] }} \nTipo de orçamento: {{ $('Orçamento').item.json['Tipo de Serviço'] }} \nPrazo: {{ $('Orçamento').item.json['Prazo desejado:'] }} \nPreferência de Retorno: {{ $('Orçamento').item.json['Você prefere retorno por qual meio de comunicação?'] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        32
+      ],
+      "id": "b9d94b6d-3bb6-41a4-954c-b18a4abbd657",
+      "name": "Notificação Orçamento",
+      "webhookId": "35e388ef-11c2-4abf-860f-1ad2112c9204",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "L38aSxpnztZyj0fR",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "=mauricioc.ands@gmail.com",
+        "subject": "=URGENTE - Novo orçamento",
+        "emailType": "text",
+        "message": "=Olá, você recebeu um orçamento com prazo urgente!   \nNome do Cliente: {{ $('Orçamento').item.json['Nome Completo'] }} \nEmpresa: {{ $('Orçamento').item.json.Empresa }} \nTelefone:{{ $('Orçamento').item.json['Telefone / WhatsApp'] }} \nE-mail: {{ $('Orçamento').item.json['E-mail'] }} \nTipo de orçamento: {{ $('Orçamento').item.json['Tipo de Serviço'] }} \nPrazo: {{ $('Orçamento').item.json['Prazo desejado:'] }} \nPreferência de Retorno: {{ $('Orçamento').item.json['Você prefere retorno por qual meio de comunicação?'] }}\n\n\nUma reunião convite de reunião será enviado ao cliente.\n",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        192,
+        352
+      ],
+      "id": "a173081b-56ce-474c-9b9c-26c16dad875f",
+      "name": "Alerta Urgência",
+      "webhookId": "35e388ef-11c2-4abf-860f-1ad2112c9204",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "L38aSxpnztZyj0fR",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "mauricioc.ands@gmail.com",
+          "mode": "list",
+          "cachedResultName": "mauricioc.ands@gmail.com"
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        960,
+        192
+      ],
+      "id": "9be5500f-c4ef-4f24-8534-505b88ab0b05",
+      "name": "Marca Reunião",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "hxURn5DyHJiPAMxl",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "139j7MroncIHmHWy3iRbKPyITWjGSu0InwpMdcQ0p1bI",
+          "mode": "list",
+          "cachedResultName": "Orçamento",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/139j7MroncIHmHWy3iRbKPyITWjGSu0InwpMdcQ0p1bI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/139j7MroncIHmHWy3iRbKPyITWjGSu0InwpMdcQ0p1bI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Empresa": "={{ $('Registra Planilha').item.json.Empresa }}",
+            "Link - Reunião": "={{ $('Marca Reunião').item.json.htmlLink }}"
+          },
+          "matchingColumns": [
+            "Empresa"
+          ],
+          "schema": [
+            {
+              "id": "Nome",
+              "displayName": "Nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Empresa",
+              "displayName": "Empresa",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "E-mail",
+              "displayName": "E-mail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Telefone / WhatsApp",
+              "displayName": "Telefone / WhatsApp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Tipo de Serviço",
+              "displayName": "Tipo de Serviço",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Prazo desejado",
+              "displayName": "Prazo desejado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Preferencia de Retorno",
+              "displayName": "Preferencia de Retorno",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Link - Reunião",
+              "displayName": "Link - Reunião",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1712,
+        192
+      ],
+      "id": "678fd6a0-6cdb-4d95-bacc-7eb5128a9af0",
+      "name": "Atualiza Planilha",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "NDxYLUFAZbSh8bUs",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1cae5225-9346-4837-b74a-918461aed89e",
+              "leftValue": "={{ $json['Prazo desejado'] }}",
+              "rightValue": "Urgente (entrega em até 24h)",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        -64,
+        32
+      ],
+      "id": "393ac8a3-8f82-4911-a767-83a5908563c0",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2048bb23-2859-4b12-aac6-4b7c4d336910",
+              "leftValue": "={{ $('Orçamento').item.json['Você prefere retorno por qual meio de comunicação?'] }}",
+              "rightValue": "WhatsApp",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "id": "cd5c7797-09a5-4fba-8142-0bbff44602f5",
+              "leftValue": "",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        464,
+        352
+      ],
+      "id": "c11d37e4-d0a2-41ed-b5e8-51eea43363fc",
+      "name": "Onde Prefere retorno?",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        432,
+        32
+      ],
+      "id": "dc3ab43c-123f-4983-b6bf-6804fff97792",
+      "name": "Fim do Fluxo"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        192,
+        896
+      ],
+      "id": "2ec39039-48af-47a9-bfd9-6e75ce46dc8e",
+      "name": "Unificação de processo"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2048bb23-2859-4b12-aac6-4b7c4d336910",
+              "leftValue": "={{ $('Orçamento').item.json['Você prefere retorno por qual meio de comunicação?'] }}",
+              "rightValue": "WhatsApp",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "id": "cd5c7797-09a5-4fba-8142-0bbff44602f5",
+              "leftValue": "",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        896
+      ],
+      "id": "a9118ffb-9387-4ca7-97c3-22b4fef504d2",
+      "name": "Onde Prefere retorno?1",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Orçamento').item.json['E-mail'] }}",
+        "subject": "Recebemos sua solicitação de Orçamento",
+        "emailType": "text",
+        "message": "=Olá, {{ $('Orçamento').item.json['Nome Completo'] }}. Tudo bem?\n\nRecebemos sua solicitação de orçamento para {{ $json['Tipo de Serviço'] }} e em breve te daremos um retorno.\n\nSaudações,\nTime de Vendas.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        992,
+        768
+      ],
+      "id": "d121fca9-477f-46d9-9605-4083ece54ea3",
+      "name": "Send a message",
+      "webhookId": "6ebebb79-4f48-4efb-a5d6-1bd7fc2d86cb",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "L38aSxpnztZyj0fR",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2208,
+        400
+      ],
+      "id": "e37b4410-00e4-4f0e-87e6-38a19af92d78",
+      "name": "Fim do Fluxo1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1824,
+        864
+      ],
+      "id": "1cc3d0fa-cf5c-4e02-9155-e616a7d4161e",
+      "name": "Fim do Fluxo2"
+    },
+    {
+      "parameters": {
+        "sendTo": "=mauricioc.ands@gmail.com;{{ $('Orçamento').item.json['E-mail'] }}",
+        "subject": "=Reunião Agendada!",
+        "emailType": "text",
+        "message": "=Olá, {{ $('Orçamento').item.json['Nome Completo'] }}! Tudo bem?\n\nRecebemos sua solicitação de orçamento e gostariamos de apresentar a proposta em uma breve reunião.\n\n{{ $json.htmlLink }}\n",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1312,
+        192
+      ],
+      "id": "153a8235-25c5-4226-90d5-f37e5e8bd158",
+      "name": "Envia Link Reunião",
+      "webhookId": "35e388ef-11c2-4abf-860f-1ad2112c9204",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "L38aSxpnztZyj0fR",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e552e70a-654a-420f-847e-1033197cf798",
+              "name": "phone",
+              "value": "={{ $('Orçamento').item.json['Telefone / WhatsApp'] }}",
+              "type": "string"
+            },
+            {
+              "id": "80b86bd6-6a84-473b-882d-0255ac811220",
+              "name": "Nome Completo",
+              "value": "={{ $('Orçamento').item.json['Nome Completo'] }}",
+              "type": "string"
+            },
+            {
+              "id": "0f2901be-8aa6-44fa-8a04-25b121d5704a",
+              "name": "Tipo de Serviço",
+              "value": "={{ $('Orçamento').item.json['Tipo de Serviço'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        864,
+        480
+      ],
+      "id": "2b8df9e6-6def-4cf4-825c-503025fb5247",
+      "name": "Converte Phone em String"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://192.168.1.8:21466/api/MCOSTA/send-message",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpBearerAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "phone",
+              "value": "={{ $json.phone }}"
+            },
+            {
+              "name": "message",
+              "value": "=Olá, {{ $json['Nome Completo'] }}. Tudo bem? \nRecebemos sua solicitação de orçamento referente a {{ $json['Tipo de Serviço'] }}.\nTem disponibilidade para um bate papo?"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1520,
+        480
+      ],
+      "id": "612eaedf-6db6-42b4-926e-7d5275b74b90",
+      "name": "Envia Msg no Whats",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "I8G92Z64FxUJrMUP",
+          "name": "Bearer Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e552e70a-654a-420f-847e-1033197cf798",
+              "name": "phone",
+              "value": "={{ $('Orçamento').item.json['Telefone / WhatsApp'] }}",
+              "type": "string"
+            },
+            {
+              "id": "80b86bd6-6a84-473b-882d-0255ac811220",
+              "name": "Nome Completo",
+              "value": "={{ $('Orçamento').item.json['Nome Completo'] }}",
+              "type": "string"
+            },
+            {
+              "id": "0f2901be-8aa6-44fa-8a04-25b121d5704a",
+              "name": "Tipo de Serviço",
+              "value": "={{ $('Orçamento').item.json['Tipo de Serviço'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        992,
+        992
+      ],
+      "id": "243c7065-6417-4edf-8276-8a5433b95f64",
+      "name": "Converte Phone em String2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://192.168.1.8:21466/api/MCOSTA/send-message",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpBearerAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "phone",
+              "value": "={{ $json.phone }}"
+            },
+            {
+              "name": "message",
+              "value": "=Olá, {{ $json['Nome Completo'] }}. Tudo bem? \nRecebemos sua solicitação de orçamento referente a {{ $json['Tipo de Serviço'] }}.\nTem disponibilidade para um bate papo?"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1376,
+        992
+      ],
+      "id": "53dbd9fe-768c-4cee-bdba-0ea0889a05cc",
+      "name": "Envia Msg no Whats2",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "I8G92Z64FxUJrMUP",
+          "name": "Bearer Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "function formatNumber(number) {\n  number = String(number || '');\n  number = number.replace(/[^0-9]/g, '');\n\n  if (number.length === 10 || number.length === 11) {\n    number = `55${number}`;\n  }\n\n  const ddd = Number(number.slice(2, 4));\n\n  if (ddd >= 11 && ddd <= 28) {\n    if (number.length === 12) {\n      return `${number.slice(0, 4)}9${number.slice(4)}`;\n    }\n    return number;\n  }\n\n  if (number.length === 13) {\n    return `${number.slice(0, 4)}${number.slice(5)}`;\n  }\n\n  return number;\n}\n\n// Se vier direto da planilha:\nlet number = $json[\"phone\"]; // ou substitua por \"Telefone\", conforme sua coluna\n\nreturn { number: formatNumber(number) };\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1184,
+        480
+      ],
+      "id": "1211416c-eea5-4f52-acf3-37f295ca0636",
+      "name": "ValidaNúmero"
+    }
+  ],
+  "pinData": {
+    "Orçamento": [
+      {
+        "json": {
+          "Nome Completo": "Mauricio",
+          "Empresa": "Mau SA",
+          "E-mail": "mauricioands@hotmail.com",
+          "Telefone / WhatsApp": 5591993210330,
+          "Tipo de Serviço": "Serviços de automação (RPA, Power Automate, n8n, etc.)",
+          "Prazo desejado:": "Urgente (entrega em até 24h)",
+          "Você prefere retorno por qual meio de comunicação?": "WhatsApp",
+          "submittedAt": "2025-10-29T20:44:30.613-03:00",
+          "formMode": "test"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Orçamento": {
+      "main": [
+        [
+          {
+            "node": "Registra Planilha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registra Planilha": {
+      "main": [
+        [
+          {
+            "node": "Prazo",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prazo": {
+      "main": [
+        [
+          {
+            "node": "Alerta Urgência",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Unificação de processo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Unificação de processo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Unificação de processo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notificação Orçamento": {
+      "main": [
+        [
+          {
+            "node": "Fim do Fluxo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alerta Urgência": {
+      "main": [
+        [
+          {
+            "node": "Onde Prefere retorno?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marca Reunião": {
+      "main": [
+        [
+          {
+            "node": "Envia Link Reunião",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Notificação Orçamento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Onde Prefere retorno?": {
+      "main": [
+        [
+          {
+            "node": "Marca Reunião",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Converte Phone em String",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unificação de processo": {
+      "main": [
+        [
+          {
+            "node": "Onde Prefere retorno?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Onde Prefere retorno?1": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Converte Phone em String2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Atualiza Planilha": {
+      "main": [
+        [
+          {
+            "node": "Fim do Fluxo1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Fim do Fluxo2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Envia Link Reunião": {
+      "main": [
+        [
+          {
+            "node": "Atualiza Planilha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Converte Phone em String": {
+      "main": [
+        [
+          {
+            "node": "ValidaNúmero",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Envia Msg no Whats": {
+      "main": [
+        [
+          {
+            "node": "Fim do Fluxo1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Converte Phone em String2": {
+      "main": [
+        [
+          {
+            "node": "Envia Msg no Whats2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Envia Msg no Whats2": {
+      "main": [
+        [
+          {
+            "node": "Fim do Fluxo2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ValidaNúmero": {
+      "main": [
+        [
+          {
+            "node": "Envia Msg no Whats",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1d6ea304-2a34-40ca-9855-7a0497713777",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6b54b75171b69ce5ba20ef38592a31d2eeadff6f1183cb55f8c05c1457d61163"
+  },
+  "id": "ugKuPpTCKllo20YJ",
+  "tags": []
+}
